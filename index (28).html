@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atelje Baršun — tapacirani nameštaj po meri, Novi Sad</title>
+  <meta name="description" content="Demo sajt ateljea za tapaciranje i izradu nameštaja po meri u Novom Sadu. Ručni rad, izbor tkanina i besplatan pregled. Dizajn: WebGlow Studio.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#16362E">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="#">
+  <meta property="og:title" content="Atelje Baršun — tapacirani nameštaj po meri">
+  <meta property="og:description" content="Ručni rad iz Novog Sada. Pretapaciranje, izrada po meri i restauracija.">
+  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:locale" content="sr_RS">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/hero.jpg">
+  <style>
+    :root {
+      --green: #16362E;
+      --green-mid: #1E4A3E;
+      --green-soft: #2A5B4C;
+      --cream: #F3EEE4;
+      --ivory: #FAF7F2;
+      --paper: #FFFCF8;
+      --walnut: #5A3A22;
+      --walnut-deep: #3A2416;
+      --brass: #B8945F;
+      --brass-soft: #D4C0A0;
+      --ink: #1C1814;
+      --body: #3F382F;
+      --muted: #6E655C;
+      --line: #E4DCD0;
+      --ok: #1F6B4A;
+      --closed: #8A4E3A;
+      --whatsapp: #128C4A;
+      --viber: #7360F2;
+      --shadow: 0 20px 50px rgba(28, 24, 20, 0.12);
+      --radius: 18px;
+      --header-h: 72px;
+      --bar-h: 64px;
+      --serif: "Cormorant Garamond", "Times New Roman", serif;
+      --sans: "Source Sans 3", "Segoe UI", sans-serif;
+      --max: 1160px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 14px);
+    }
+    section[id], #zakazi {
+      scroll-margin-top: calc(var(--header-h) + 14px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal, .reveal.is-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .hero-content, .ba-line, .ba-handle { transition: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--body);
+      background: var(--ivory);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--green); }
+    button, input, select, textarea { font: inherit; }
+    h1, h2, h3, .logo-name { font-family: var(--serif); color: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+
+    .skip {
+      position: absolute;
+      left: 1rem; top: -4rem;
+      background: var(--green);
+      color: var(--cream);
+      padding: .7rem 1rem;
+      z-index: 100;
+      border-radius: 8px;
+    }
+    .skip:focus { top: 1rem; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--ivory) 97%, white);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: var(--header-h);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      text-decoration: none;
+      color: inherit;
+    }
+    .logo-mark {
+      width: 40px; height: 40px;
+      flex: none;
+    }
+    .logo-name {
+      font-size: 1.2rem;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .logo-sub {
+      display: block;
+      font-family: var(--sans);
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav {
+      display: none;
+      align-items: center;
+      gap: 1.4rem;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 500;
+    }
+    .nav a:hover { color: var(--green-soft); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: .75rem 1.3rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      transition: transform .2s var(--ease), background .2s, color .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--green);
+      color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--green-mid); color: var(--cream); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid color-mix(in srgb, var(--cream) 45%, transparent);
+    }
+    .btn-ghost:hover { background: color-mix(in srgb, var(--cream) 12%, transparent); color: var(--cream); }
+    .btn-line {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+    .btn-line:hover { background: var(--green); color: var(--cream); }
+    .header-cta { display: none; }
+    .menu-toggle {
+      width: 44px; height: 44px;
+      border: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 20px; height: 2px;
+      background: currentColor;
+      position: relative;
+      transition: transform .25s var(--ease), opacity .2s;
+    }
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      padding: .5rem 0 1.2rem;
+      border-top: 1px solid var(--line);
+    }
+    .mobile-nav.is-open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: .7rem 0;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-nav .btn { margin-top: 1rem; width: 100%; }
+
+    @media (min-width: 900px) {
+      .nav, .header-cta { display: flex; }
+      .menu-toggle, .mobile-nav, .mobile-nav.is-open { display: none !important; }
+    }
+
+    /* Hero */
+    .galerija img, .usluge-visual img { filter: brightness(1.12) saturate(1.03); }
+    .hero {
+      position: relative;
+      min-height: min(92vh, 820px);
+      color: var(--cream);
+      isolation: isolate;
+      display: grid;
+      align-items: end;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 70%;
+      filter: brightness(1.18) contrast(1.02) saturate(1.05);
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(22,54,46,.22) 0%, rgba(22,54,46,.3) 40%, rgba(14,28,24,.78) 100%),
+        linear-gradient(90deg, rgba(14,28,24,.5) 0%, rgba(14,28,24,.2) 55%, transparent 80%);
+    }
+    .hero-content {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 5.5rem 0 3.2rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .78rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #fff;
+      margin: 0 0 1rem;
+    }
+    .eyebrow::before { content: none; }
+    .hero h1 {
+      color: var(--paper);
+      font-size: clamp(2.2rem, 6.4vw, 4.35rem);
+      line-height: 1.08;
+      margin: 0 0 1rem;
+      max-width: 11em;
+      text-shadow: 0 2px 24px rgba(14, 28, 24, .45);
+    }
+    .hero-lead, .eyebrow, .trust {
+      text-shadow: 0 1px 16px rgba(14, 28, 24, .4);
+    }
+    @media (min-width: 800px) {
+      .hero-img { object-position: 58% 70%; }
+    }
+    .hero h1 em { font-style: italic; font-weight: 500; color: #F2DFC0; }
+    .hero-lead {
+      margin: 0 0 1.6rem;
+      max-width: 36rem;
+      font-size: 1.08rem;
+      color: color-mix(in srgb, var(--cream) 90%, white);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .hero-actions .btn { padding: .6rem 1.1rem; font-size: .92rem; }
+    .hero-lead { max-width: 20rem; font-size: 1rem; }
+    .hero h1 { max-width: 9em; }
+    .hero { align-items: start; min-height: 690px; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: -40px; z-index: -3; background: url(images/hero.jpg) center top / cover; filter: blur(28px) brightness(1.18); }
+    .hero-img { top: auto; bottom: 0; height: 560px; object-position: 62% 100%; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%); mask-image: linear-gradient(to bottom, transparent 0, #000 20%); }
+    .hero-content { padding-top: .7rem; padding-bottom: 8rem; }
+    .trust { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0; }
+    @media (max-width: 799px) {
+      .hero { min-height: 900px; }
+      .hero::before { display: none; }
+      .hero-img { top: auto; bottom: 0; height: 100%; object-position: 44% 100%; -webkit-mask-image: none; mask-image: none; filter: brightness(1.18) contrast(1.02) saturate(1.05); }
+      .hero::after { background: linear-gradient(180deg, rgba(22,54,46,.22) 0%, rgba(22,54,46,.3) 40%, rgba(14,28,24,.78) 100%), linear-gradient(90deg, rgba(14,28,24,.5) 0%, rgba(14,28,24,.2) 55%, transparent 80%); }
+      .hero-content { padding-bottom: 5.5rem; }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: .5rem; }
+      .hero { min-height: max(540px, calc(100svh - 155px)); }
+      .hero-content { padding-top: 0; margin-top: -68px; }
+      .eyebrow { margin-bottom: .4rem; font-size: .7rem; }
+      .hero h1 { font-size: 1.75rem; margin-bottom: .5rem; max-width: 12em; }
+      .hero-lead { max-width: 26rem; font-size: .85rem; line-height: 1.35; margin-bottom: .8rem; }
+      .hero-actions .btn { padding: .45rem .9rem; font-size: .82rem; }
+    }
+    @media (min-width: 800px) {
+      .hero { align-items: end; min-height: min(92vh, 820px); }
+      .hero::before { display: none; }
+      .hero-img { top: 0; height: 100%; object-position: 58% 70%; -webkit-mask-image: none; mask-image: none; }
+      .hero-content { padding-top: 5.5rem; padding-bottom: 6.5rem; }
+      .trust { left: max(1rem, calc((100% - var(--max)) / 2)); bottom: 2rem; }
+    }
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.4rem;
+      margin: 2rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: .92rem;
+      color: color-mix(in srgb, var(--cream) 82%, white);
+    }
+    .trust li { display: flex; align-items: center; gap: .45rem; }
+    .trust svg { flex: none; }
+
+    /* Sections */
+    section { padding: 4.2rem 0; }
+    .section-head { max-width: 38rem; margin-bottom: 2.2rem; }
+    .section-head h2, .split-copy h2, .calc-copy h2 {
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      line-height: 1.12;
+      margin: 0 0 .7rem;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .kicker {
+      font-size: .76rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--walnut);
+      margin: 0 0 .55rem;
+    }
+
+    .usluge { background: var(--paper); }
+    .usluge-grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.3rem 1.4rem;
+    }
+    .card h3 { margin: .7rem 0 .4rem; font-size: 1.55rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .icon-pill {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--green);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+    }
+    .usluge-visual {
+      margin-top: 1.2rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .usluge-visual img { width: 100%; height: 260px; object-fit: cover; }
+    .usluge-visual figcaption {
+      padding: .8rem 1rem 1rem;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 800px) {
+      .usluge-grid { grid-template-columns: 1fr 1fr; }
+      .usluge-layout {
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 1.6rem;
+        align-items: stretch;
+      }
+      .usluge-visual {
+        margin-top: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--ivory);
+        border: 1px solid var(--line);
+        height: 100%;
+      }
+      .usluge-visual img { flex: 1; height: auto; min-height: 420px; }
+    }
+
+    /* Gallery */
+    .galerija { background: var(--cream); }
+    .gal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .7rem;
+    }
+    .gal-item {
+      position: relative;
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: #ddd;
+    }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      transition: transform .6s var(--ease);
+    }
+    .gal-item:hover img { transform: scale(1.04); }
+    .gal-item figcaption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 2.2rem .8rem .7rem;
+      background: linear-gradient(transparent, rgba(14,28,24,.72));
+      color: var(--cream);
+      font-size: .82rem;
+    }
+    .gal-item:nth-child(1),
+    .gal-item:nth-child(6) { grid-column: span 2; }
+    .gal-item:nth-child(1) img,
+    .gal-item:nth-child(6) img { aspect-ratio: 16/9; }
+
+    @media (min-width: 800px) {
+      .gal-grid { grid-template-columns: repeat(6, 1fr); gap: .85rem; }
+      .gal-item:nth-child(1) { grid-column: span 4; }
+      .gal-item:nth-child(2) { grid-column: span 2; }
+      .gal-item:nth-child(3),
+      .gal-item:nth-child(4),
+      .gal-item:nth-child(5) { grid-column: span 2; }
+      .gal-item:nth-child(6) { grid-column: span 3; }
+      .gal-item:nth-child(7) { grid-column: span 3; }
+      .gal-item:nth-child(1) img { aspect-ratio: 16/10; min-height: 320px; }
+      .gal-item:nth-child(2) img,
+      .gal-item:nth-child(6) img,
+      .gal-item:nth-child(7) img { aspect-ratio: auto; height: 100%; min-height: 260px; }
+    }
+
+    /* Before / after */
+    .preposle { background: var(--paper); }
+    .ba {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      --pos: 50%;
+      box-shadow: var(--shadow);
+      user-select: none;
+      touch-action: none;
+      background: #ddd;
+    }
+    .ba img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-before {
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+    }
+    .ba-line {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: var(--paper);
+      transform: translateX(-1px);
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      appearance: none;
+    }
+    .ba-tag {
+      position: absolute;
+      top: .8rem;
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      background: rgba(14,28,24,.7);
+      color: var(--cream);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .ba-tag-before { left: .8rem; }
+    .ba-tag-after { right: .8rem; }
+
+    /* Steps */
+    .koraci { background: #EAF0EA; color: var(--body); }
+    .koraci .kicker { color: var(--brass); }
+    .koraci h2 { color: var(--green); }
+    .koraci .lead { color: var(--body); }
+    .steps {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .step {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--brass);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .step h3 { color: var(--green); margin: 0 0 .35rem; font-size: 1.5rem; }
+    .step p { margin: 0; color: var(--muted); }
+    @media (min-width: 800px) {
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    }
+
+    /* Calculator */
+    .cena { background: var(--ivory); }
+    .calc-layout {
+      display: grid;
+      gap: 1.6rem;
+    }
+    .calc-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--ink);
+      margin-bottom: .35rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      border-radius: 12px;
+      padding: .75rem .9rem;
+      color: var(--ink);
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--green);
+      outline-offset: 1px;
+      border-color: var(--green);
+    }
+    .calc-result {
+      margin-top: 1.1rem;
+      padding: 1.1rem 1rem;
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--cream);
+    }
+    .calc-result .label {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--brass-soft);
+      margin: 0 0 .3rem;
+    }
+    .calc-result strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 600;
+      color: var(--paper);
+      line-height: 1.15;
+    }
+    .calc-note {
+      margin: .7rem 0 0;
+      font-size: .88rem;
+      color: color-mix(in srgb, var(--cream) 78%, white);
+    }
+    @media (min-width: 880px) {
+      .calc-layout { grid-template-columns: .9fr 1.1fr; align-items: start; }
+    }
+
+    /* Reviews */
+    .recenzije { background: var(--cream); }
+    .demo-flag {
+      display: inline-block;
+      margin-left: .4rem;
+      padding: .12rem .5rem;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--walnut) 35%, var(--line));
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--walnut);
+      vertical-align: middle;
+    }
+    .reviews {
+      display: grid;
+      gap: 1rem;
+    }
+    .review {
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      border: 1px solid var(--line);
+    }
+    .stars { color: var(--brass); letter-spacing: .08em; margin-bottom: .5rem; }
+    .review q { font-family: var(--serif); font-size: 1.28rem; font-style: italic; color: var(--ink); }
+    .review footer { margin-top: .9rem; font-size: .92rem; color: var(--muted); }
+    @media (min-width: 800px) {
+      .reviews { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* FAQ */
+    .faq { background: var(--paper); }
+    details {
+      border-bottom: 1px solid var(--line);
+      padding: .3rem 0;
+    }
+    details summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 1rem 2rem 1rem 0;
+      position: relative;
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: "+";
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+      color: var(--green);
+      font-weight: 400;
+    }
+    details[open] summary::after { content: "–"; }
+    details p { margin: 0 0 1rem; color: var(--muted); max-width: 44rem; }
+
+    /* Contact */
+    .kontakt { background: var(--ivory); }
+
+    .kontakt-grid {
+      display: grid;
+      gap: 1.6rem;
+    }
+    .info-list { list-style: none; padding: 0; margin: 0 0 1.2rem; }
+    .info-list li { margin: 0 0 .9rem; }
+    .info-list a { text-decoration: none; color: var(--ink); font-weight: 600; }
+    .info-list a:hover { color: var(--green); }
+    .info-list span {
+      display: block;
+      font-size: .82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .hours {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-weight: 700;
+      margin: 0 0 .7rem;
+    }
+    .status .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--closed);
+    }
+    .status.is-open { color: var(--ok); }
+    .status.is-open .dot { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+    .status.is-closed { color: var(--closed); }
+    .hours table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    .hours td { padding: .22rem 0; }
+    .hours td:last-child { text-align: right; color: var(--muted); }
+    .hours tr.is-today td { font-weight: 700; color: var(--ink); }
+    .map {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 280px;
+      background: var(--line);
+    }
+    .map iframe { width: 100%; height: 300px; border: 0; }
+    .map-link { margin: .7rem 0 0; font-size: .92rem; }
+    .map-link a { font-weight: 600; text-decoration: none; }
+    .map-link a:hover { text-decoration: underline; }
+    .form-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.4rem;
+    }
+    .form-box h3 { margin: 0 0 .3rem; font-size: 1.8rem; }
+    .form-success {
+      display: none;
+      padding: 1rem;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--ok) 12%, var(--paper));
+      color: var(--green);
+      margin-top: 1rem;
+    }
+    .form-success.is-shown { display: block; }
+    @media (min-width: 880px) {
+      .kontakt-grid { grid-template-columns: .9fr 1.1fr; }
+      .map iframe { height: 320px; }
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--green);
+      color: color-mix(in srgb, var(--cream) 82%, white);
+      padding: 2.4rem 0 calc(2rem + var(--bar-h));
+    }
+    .footer-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+    .site-footer a { color: var(--cream); }
+    .site-footer h2 {
+      color: var(--paper);
+      font-size: 1.6rem;
+      margin: 0 0 .3rem;
+    }
+    .credit {
+      margin-top: 1.8rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid color-mix(in srgb, var(--cream) 16%, transparent);
+      font-size: .82rem;
+      color: color-mix(in srgb, var(--cream) 62%, white);
+    }
+    .credit a { color: var(--brass-soft); text-decoration: none; white-space: nowrap; }
+    .credit a:hover { text-decoration: underline; }
+    @media (min-width: 800px) {
+      .site-footer { padding-bottom: 2.2rem; }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+
+    /* Bottom bar + chat */
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: .45rem .7rem calc(.45rem + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(28,24,20,.08);
+    }
+    .bottom-bar a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .15rem;
+      text-decoration: none;
+      color: var(--green);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: .35rem;
+      min-height: 52px;
+    }
+    .bottom-bar a:last-child {
+      background: var(--green);
+      color: var(--cream);
+      border-radius: 12px;
+    }
+    .chat-float {
+      position: fixed;
+      right: 1rem;
+      bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + 12px);
+      z-index: 44;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .chat-float a {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.18);
+      text-decoration: none;
+    }
+    .chat-float .wa { background: var(--whatsapp); }
+    .chat-float .vb { background: var(--viber); }
+    @media (max-width: 799px) {
+      .chat-float { display: none; }
+    }
+    @media (min-width: 800px) {
+      .bottom-bar { display: none; }
+      .chat-float { bottom: 1.3rem; right: 1.3rem; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 28, 24, .92);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: min(1100px, 100%);
+      max-height: calc(100vh - 6rem);
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+    }
+    .lightbox-cap {
+      position: absolute;
+      bottom: 1rem; left: 0; right: 0;
+      text-align: center;
+      color: var(--cream);
+    }
+    .lightbox-close, .lightbox-nav {
+      position: absolute;
+      background: var(--paper);
+      color: var(--ink);
+      border: 0;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+    .lightbox-close { top: 1rem; right: 1rem; }
+    .lightbox-nav.prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .lightbox-nav.next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.is-in { opacity: 1; transform: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--brass);
+      outline-offset: 3px;
+    }
+    /* Telefon: tekst i dugmad gore, kauč ispod njih */
+    @media (max-width: 799px) {
+      .hero { display: grid; align-items: start; padding: 0; min-height: max(620px, calc(100vh - 155px)); min-height: max(620px, calc(100svh - 155px)); }
+      .hero-content { margin-top: 0; padding-top: 1.1rem; padding-bottom: 0; }
+      .hero::before { display: block; content: ""; position: absolute; inset: -40px; z-index: -3; background: url(images/hero.jpg) center top / cover; filter: blur(28px) brightness(1.18); }
+      .hero-img { top: auto; bottom: 0; height: calc(100% - 110px); object-position: 44% 100%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%); mask-image: linear-gradient(to bottom, transparent 0, #000 18%); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#pocetak" aria-label="Atelje Baršun, početak stranice">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#16362E"/>
+          <path d="M8 18.5V16a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.5M7 19h18v3.2a1.3 1.3 0 0 1-1.3 1.3H8.3A1.3 1.3 0 0 1 7 22.2V19Z" fill="none" stroke="#F3EEE4" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M10 14V11.2A2.2 2.2 0 0 1 12.2 9h7.6A2.2 2.2 0 0 1 22 11.2V14" fill="none" stroke="#C4A574" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <span class="logo-name">Atelje Baršun</span>
+          <span class="logo-sub">Nameštaj po meri</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <a href="#usluge">Usluge</a>
+        <a href="#galerija">Radovi</a>
+        <a href="#cena">Cena</a>
+        <a href="#recenzije">Recenzije</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn-primary header-cta" href="#zakazi">Zakaži pregled</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobilni-meni" aria-label="Otvori meni">
+        <span></span>
+      </button>
+    </div>
+    <div class="wrap">
+      <nav id="mobilni-meni" class="mobile-nav" hidden>
+        <a href="#usluge">Usluge</a>
+        <a href="#galerija">Radovi</a>
+        <a href="#cena">Okvirna cena</a>
+        <a href="#recenzije">Recenzije</a>
+        <a href="#pitanja">Pitanja</a>
+        <a href="#kontakt">Kontakt</a>
+        <a class="btn btn-primary" href="#zakazi">Zakaži pregled</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+    <section class="hero" id="pocetak">
+      <img class="hero-img" src="images/hero.jpg" alt="Dnevna soba sa trosedom u tamnozelenom baršunu, orahovim stolom i krem zavesama" width="1280" height="720">
+      <div class="hero-content">
+        <p class="eyebrow">Tapetarija · Novi Sad</p>
+        <h1>Nameštaj po meri,<br> <em>sašiven da traje.</em></h1>
+        <p class="hero-lead">Od fotelje koju ne želite da bacite, do novog troseda krojenog za vaš stan. Ručni rad, pažljiv izbor tkanina i besplatan pregled.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#zakazi">Zakaži besplatan pregled</a>
+          <a class="btn btn-ghost" href="#galerija">Pogledaj radove</a>
+        </div>
+        <ul class="trust">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#C4A574" stroke-width="1.4"/><path d="M5 8.2 7 10l4-5" stroke="#C4A574" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            15 godina iskustva
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#C4A574" stroke-width="1.4"/><path d="M5 8.2 7 10l4-5" stroke="#C4A574" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            2 godine garancije na rad
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#C4A574" stroke-width="1.4"/><path d="M5 8.2 7 10l4-5" stroke="#C4A574" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Više od 200 tkanina
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="usluge" id="usluge">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Šta radimo</p>
+          <h2>Tapaciranje, izrada po meri i restauracija</h2>
+          <p class="lead">Radimo nameštaj za dom i poslovni prostor. Svaki komad prolazi kroz atelje u Novom Sadu, od rama do poslednjeg šava.</p>
+        </div>
+        <div class="usluge-layout">
+          <div class="usluge-grid">
+            <article class="card reveal">
+              <span class="icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 17V10a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7M3 17h18v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Pretapaciranje</h3>
+              <p>Stari nameštaj dobija novu tkaninu i sunđer, a dobru konstrukciju čuvamo. Trosedi, fotelje, stolice i klupe.</p>
+            </article>
+            <article class="card reveal">
+              <span class="icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M8 3v4M16 3v4M5 7v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Izrada po meri</h3>
+              <p>Novi komad krojen prema vašem prostoru: ugaone garniture, uzglavlja, klupe za hodnik ili sedenje uz prozor.</p>
+            </article>
+            <article class="card reveal">
+              <span class="icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20 14 10l3 3L7 23H4v-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m13 11 5.5-5.5a2.1 2.1 0 0 1 3 3L16 14" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Restauracija</h3>
+              <p>Popravljamo ram, noge i mehanizme. Posebno nam je drago kad sačuvamo komad koji ima priču u porodici.</p>
+            </article>
+            <article class="card reveal">
+              <span class="icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="4" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="13" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Izbor tkanina</h3>
+              <p>Baršun, lan, bukle i koža — više od 200 uzoraka. Pomažemo vam da odaberete ono što traje i što volite da gledate.</p>
+            </article>
+          </div>
+          <figure class="usluge-visual reveal">
+            <img src="images/galerija-tkanine.jpg" alt="Uzorci tkanina: zeleni baršun, lan, koža, bukle i vuna na orahovom stolu" width="1152" height="864">
+            <figcaption>Uzorci koje donosimo na pregled ili koje možete da vidite u ateljeu.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="galerija" id="galerija">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Galerija radova</p>
+          <h2>Komadi iz naše radionice</h2>
+          <p class="lead">Svaka slika je primer rada ateljea. Kliknite da pogledate u većem formatu.</p>
+        </div>
+        <div class="gal-grid" id="galerija-grid">
+          <figure class="gal-item reveal">
+            <img src="images/galerija-sofa.jpg" alt="Trosed u tamnozelenom baršunu, ravne linije i orahove noge" width="1152" height="864" data-full="images/galerija-sofa.jpg">
+            <figcaption>Trosed · baršun „šumski zeleni“</figcaption>
+          </figure>
+          <figure class="gal-item reveal">
+            <img src="images/galerija-fotelja.jpg" alt="Fotelja od krem buklea sa zakrivljenim ramom od oraha" width="1152" height="864" data-full="images/galerija-fotelja.jpg">
+            <figcaption>Fotelja · bukle i orah</figcaption>
+          </figure>
+          <figure class="gal-item reveal">
+            <img src="images/galerija-krevet.jpg" alt="Krevet sa visokim tapaciranim uzglavljem u bež lanu i kanalima" width="1152" height="864" data-full="images/galerija-krevet.jpg">
+            <figcaption>Uzglavlje po meri · lan</figcaption>
+          </figure>
+          <figure class="gal-item reveal">
+            <img src="images/galerija-stolice.jpg" alt="Trpezarijske stolice u terakota baršunu oko orahovog stola" width="1152" height="864" data-full="images/galerija-stolice.jpg">
+            <figcaption>Trpezarijske stolice · baršun</figcaption>
+          </figure>
+          <figure class="gal-item reveal">
+            <img src="images/galerija-tabure.jpg" alt="Pravougaoni tabure u senf baršunu sa okruglim orahovim nogama" width="1152" height="864" data-full="images/galerija-tabure.jpg">
+            <figcaption>Tabure · senf baršun</figcaption>
+          </figure>
+          <figure class="gal-item reveal">
+            <img src="images/galerija-radionica.jpg" alt="Radionički sto ateljea sa rolama tkanina, makazama i čekićem pod visilicom" width="1152" height="864" data-full="images/galerija-radionica.jpg">
+            <figcaption>Pogled u atelje</figcaption>
+          </figure>
+          <figure class="gal-item reveal">
+            <img src="images/hero.jpg" alt="Gotov trosed u dnevnoj sobi, zeleni baršun i toplo prirodno svetlo" width="1280" height="720" data-full="images/hero.jpg">
+            <figcaption>Trosed u domu klijenta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="preposle" id="preposle">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Pre i posle</p>
+          <h2>Isti trosed, novi život</h2>
+          <p class="lead">Povucite liniju i uporedite istrošenu tkaninu sa novim baršunom. Konstrukcija je sačuvana, promenjeni su sunđer i presvlaka.</p>
+        </div>
+        <div class="ba reveal" id="ba" style="--pos: 52%">
+          <img src="images/after-sofa.jpg" alt="Posle: isti trosed u novom tamnozelenom baršunu, uredni šavovi i pun jastuci" width="1280" height="720">
+          <img class="ba-before" src="images/before-sofa.jpg" alt="Pre: istrošen trosed u izbledeloj bež tkanini, pre tapaciranja" width="1280" height="720">
+          <div class="ba-line" aria-hidden="true"></div>
+          <div class="ba-handle" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M8 6 4 11l4 5M14 6l4 5-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="ba-tag ba-tag-before">Pre</span>
+          <span class="ba-tag ba-tag-after">Posle</span>
+          <input class="ba-range" type="range" min="0" max="100" value="52" aria-label="Uporedite izgled pre i posle tapaciranja">
+        </div>
+      </div>
+    </section>
+
+    <section class="koraci" id="kako">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Kako radimo</p>
+          <h2>Tri koraka do gotovog komada</h2>
+          <p class="lead">Bez skrivenih stavki. Znate šta radimo, od kog materijala i kada je termin isporuke.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-num">01</div>
+            <h3>Pregled i mere</h3>
+            <p>Dolazimo kod vas u Novom Sadu i okolini, ili vas primamo u ateljeu. Pregled i merenje su besplatni.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">02</div>
+            <h3>Tkanina i ponuda</h3>
+            <p>Birate tkaninu iz uzoraka, dogovaramo detalje i šaljemo jasnu pisanu ponudu pre početka rada.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">03</div>
+            <h3>Izrada i isporuka</h3>
+            <p>Radimo ručno, u dogovorenom roku — obično 10 do 21 dan. Gotov komad donosimo na adresu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cena" id="cena">
+      <div class="wrap calc-layout">
+        <div class="calc-copy reveal">
+          <p class="kicker">Okvirna cena</p>
+          <h2>Saznajte okvir pre nego što nas pozovete</h2>
+          <p class="lead">Kalkulator daje informativni raspon, ne konačnu ponudu. Tačan iznos zavisi od stanja rama, količine tkanine i detalja koje vidimo na pregledu.</p>
+        </div>
+        <form class="calc-box reveal" id="kalkulator" action="#" method="get">
+          <div class="field">
+            <label for="komad">Koji komad tapacirate?</label>
+            <select id="komad" name="komad">
+              <option value="trosed" selected>Trosed</option>
+              <option value="dvosed">Dvosed</option>
+              <option value="ugaona">Ugaona garnitura</option>
+              <option value="fotelja">Fotelja</option>
+              <option value="stolica">Stolica</option>
+              <option value="uzglavlje">Uzglavlje</option>
+              <option value="tabure">Tabure / klupa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="posao">Vrsta posla</label>
+            <select id="posao" name="posao">
+              <option value="pretapaciranje" selected>Pretapaciranje postojećeg</option>
+              <option value="restauracija">Restauracija (ram + tkanina)</option>
+              <option value="po_meri">Izrada novog komada po meri</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tkanina">Vrsta tkanine</label>
+            <select id="tkanina" name="tkanina">
+              <option value="standard" selected>Standard (lan, pamuk)</option>
+              <option value="premium">Premium (baršun, bukle)</option>
+              <option value="koza">Koža</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="kolicina">Broj komada</label>
+            <input id="kolicina" name="kolicina" type="number" min="1" max="12" value="1">
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <p class="label">Okvirna cena</p>
+            <strong id="calc-iznos">36.000 – 62.000 RSD</strong>
+            <p class="calc-note" id="calc-napomena">Procena je informativna i služi kao orijentir. Ovo je demo, cene nisu ponuda ateljea. Tačan iznos dobijate posle pregleda.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="recenzije" id="recenzije">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Recenzije</p>
+          <h2>Šta klijenti kažu <span class="demo-flag">Demo</span></h2>
+          <p class="lead">Tekstovi ispod su izmišljeni primeri, da se vidi kako sekcija izgleda na pravom sajtu.</p>
+        </div>
+        <div class="reviews">
+          <blockquote class="review reveal">
+            <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+            <q>Trosed koji smo hteli da bacimo sada je najlepši deo dnevne sobe. Tkanina, šavovi, sve je uredno.</q>
+            <footer>Milica Jovanović, Novi Sad</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+            <q>Naručili smo šest stolica po meri. Stigle su na vreme i savršeno stoje uz sto.</q>
+            <footer>Nenad Stojanović, Sremska Kamenica</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+            <q>Uzglavlje je tačno onako kako sam zamislila. Ljubazni su i odgovaraju brzo.</q>
+            <footer>Ana Kovačević, Novi Sad</footer>
+          </blockquote>
+          <blockquote class="review reveal">
+            <div class="stars" aria-label="Ocena 5 od 5">★★★★★</div>
+            <q>Fotelja mog dede je restaurirana sa mnogo pažnje. Čista preporuka.</q>
+            <footer>Marko Ilić, Petrovaradin</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="pitanja">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="kicker">Česta pitanja</p>
+          <h2>Pre nego što nas pozovete</h2>
+        </div>
+        <div class="reveal">
+          <details>
+            <summary>Koliko traje izrada?</summary>
+            <p>Obično 10 do 21 dan, zavisno od komada i tkanine. Tačan rok pišemo u ponudi, pre početka rada.</p>
+          </details>
+          <details>
+            <summary>Da li dolazite na teren?</summary>
+            <p>Da, u Novom Sadu i bližoj okolini. Pregled i merenje su besplatni. Ako vam je lakše, možete i vi doći u atelje.</p>
+          </details>
+          <details>
+            <summary>Mogu li da donesem svoju tkaninu?</summary>
+            <p>Možete, ako odgovara nameni. Savetovaćemo vas oko gramature, otpornosti i čišćenja pre nego što krenemo.</p>
+          </details>
+          <details>
+            <summary>Da li dajete garanciju?</summary>
+            <p>Da, dve godine na rad i šavove. Za tkaninu važi garancija proizvođača, koju vam prenesemo uz ponudu.</p>
+          </details>
+          <details>
+            <summary>Šta je sa odvozom starog nameštaja?</summary>
+            <p>Po dogovoru odvozimo komad na rad i vraćamo ga gotovog. Za veće garniture termin odvoza zakazujemo unapred.</p>
+          </details>
+          <details>
+            <summary>Kako da znam koliko će koštati?</summary>
+            <p>Koristite kalkulator na ovoj strani za okvir. Tačnu cenu dajemo posle pregleda, kada vidimo ram, mere i tkaninu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="kontakt" id="kontakt">
+      <div class="wrap kontakt-grid">
+        <div class="reveal">
+          <p class="kicker">Kontakt</p>
+          <h2>Dođite u atelje ili zakažite pregled</h2>
+          <ul class="info-list">
+            <li>
+              <span>Adresa</span>
+              <a href="https://maps.google.com/?q=Futoška+56,+Novi+Sad,+Srbija" rel="noopener noreferrer" target="_blank">Futoška 56, 21000 Novi Sad</a>
+            </li>
+            <li>
+              <span>Telefon</span>
+              <a href="tel:+381634552180">063 455 2180</a>
+            </li>
+            <li>
+              <span>Mejl</span>
+              <a href="mailto:info@ateljebarsun.rs">info@ateljebarsun.rs</a>
+            </li>
+            <li>
+              <span>Poruke</span>
+              <a href="https://wa.me/381634552180" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              ·
+              <a href="viber://chat?number=%2B381634552180">Viber</a>
+            </li>
+          </ul>
+          <div class="hours">
+            <p class="status is-closed" id="status-rada"><span class="dot" aria-hidden="true"></span><span id="status-tekst">Provera radnog vremena…</span></p>
+            <table>
+              <caption class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Radno vreme</caption>
+              <tbody>
+                <tr data-day="1"><td>Ponedeljak</td><td>08:00 – 16:30</td></tr>
+                <tr data-day="2"><td>Utorak</td><td>08:00 – 16:30</td></tr>
+                <tr data-day="3"><td>Sreda</td><td>08:00 – 16:30</td></tr>
+                <tr data-day="4"><td>Četvrtak</td><td>08:00 – 16:30</td></tr>
+                <tr data-day="5"><td>Petak</td><td>08:00 – 16:30</td></tr>
+                <tr data-day="6"><td>Subota</td><td>09:00 – 14:00</td></tr>
+                <tr data-day="0"><td>Nedelja</td><td>Zatvoreno</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="map">
+            <iframe title="Mapa: Atelje Baršun, Futoška 56, Novi Sad" src="https://maps.google.com/maps?q=Futoska+56,+Novi+Sad,+Serbia&amp;hl=sr&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <p class="map-link"><a href="https://maps.google.com/?q=Futoska+56,+Novi+Sad,+Serbia" rel="noopener noreferrer" target="_blank">Otvori lokaciju u Google mapama</a></p>
+        </div>
+
+        <div class="form-box reveal" id="zakazi">
+          <h3>Zakažite pregled</h3>
+          <p class="lead" style="margin-bottom:1.1rem">Javite nam koji komad imate i kada vam odgovara. Odgovaramo u toku radnog vremena.</p>
+          <form id="forma" action="#" method="post">
+            <div class="field">
+              <label for="ime">Ime i prezime</label>
+              <input id="ime" name="ime" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="telefon">Telefon</label>
+              <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field">
+              <label for="sta">Šta vam treba</label>
+              <select id="sta" name="sta" required>
+                <option value="" selected disabled>Izaberite</option>
+                <option>Pretapaciranje</option>
+                <option>Izrada po meri</option>
+                <option>Restauracija</option>
+                <option>Samo savet oko tkanine</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kad">Kada vam odgovara pregled</label>
+              <input id="kad" name="kad" type="date">
+            </div>
+            <div class="field">
+              <label for="poruka">Poruka</label>
+              <textarea id="poruka" name="poruka" rows="4" placeholder="Npr. trosed u dnevnoj sobi, želimo baršun…"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">Pošalji zahtev</button>
+            <p class="form-success" id="form-ok" role="status">Hvala. Ovo je demo sajt, pa poruka nije poslata. Na pravom sajtu bi atelje dobio vaš zahtev.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2>Atelje Baršun</h2>
+          <p>Tapacirani nameštaj po meri. Futoška 56, Novi Sad.</p>
+        </div>
+        <div>
+          <p><a href="tel:+381634552180">063 455 2180</a><br>
+          <a href="mailto:info@ateljebarsun.rs">info@ateljebarsun.rs</a></p>
+        </div>
+        <div>
+          <p>Pon–Pet 08:00–16:30<br>Subota 09:00–14:00<br>Nedelja zatvoreno</p>
+        </div>
+      </div>
+      <p class="credit">Izmišljen primer firme, za prikaz dizajna. Demo dizajn: <a href="https://webglowstudio.github.io/Webglowstudioportfolio/" rel="noopener noreferrer" target="_blank">WebGlow Studio</a></p>
+    </div>
+  </footer>
+
+  <nav class="bottom-bar" aria-label="Brze akcije">
+    <a href="tel:+381634552180">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3.8c.4-.4.9-.6 1.5-.5l2.2.5c.7.15 1.2.7 1.3 1.4l.3 2.2a1.5 1.5 0 0 1-.8 1.5l-1.2.6a12.2 12.2 0 0 0 5.7 5.7l.6-1.2a1.5 1.5 0 0 1 1.5-.8l2.2.3c.7.1 1.2.6 1.4 1.3l.5 2.2c.1.5 0 1.1-.5 1.5l-1.5 1.4c-.5.5-1.3.7-2 .5C10.4 21 3 13.6 1.9 6.3c-.2-.7 0-1.5.5-2L6.5 3.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      Pozovi
+    </a>
+    <a href="#zakazi">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      Zakaži
+    </a>
+  </nav>
+
+  <div class="chat-float">
+    <a class="wa" href="https://wa.me/381634552180" target="_blank" rel="noopener noreferrer" aria-label="Pišite na WhatsApp">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.1 4.9A10 10 0 0 0 3.3 16.6L2 22l5.5-1.3A10 10 0 0 0 19.1 4.9ZM12 20.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3.3.8.9-3.2-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.3 0-.4.1-.6l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.7.7-.7 1.7s.8 2 10.20.0.4 1.4 2.1 2.3c1.4.8 1.8 1 10.0.1.5.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3Z"/></svg>
+    </a>
+    <a class="vb" href="viber://chat?number=%2B381634552180" aria-label="Pišite na Viber">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2H8.7C5.9 2 4 3.9 4 6.8v7.3c0 2.9 1.9 4.8 4.7 4.8h.3l.2 2.2c.1.6.7.8 1.2.4l2.8-2.6h4.9c2.8 0 4.8-1.9 4.8-4.8V6.8C23 3.9 21 2 18.2 2Zm-1.3 11.6c-.2.5-1.1 1-1.6 1.1-.4.1-1 .1-1.6-.1-.4-.1-1-.4-1.7-.8-1.2-.7-2-1.5-2.6-2.6-.3-.6-.6-1.2-.7-1.6-.2-.6-.1-1.1 0-1.5.1-.5.6-1.4 1.1-1.6.2-.1.4-.1.5 0l1.6.8c.2.1.3.2.3.4 0 .1 0 .2-.1.4l-.4.6c-.1.1-.1.3 0 .4.3.5.8 1.1 1.4 1.5.2.1.3.1.5 0l.6-.4c.1-.1.3-.1.4 0l1.4 1c.2.1.2.3.2.5 0 .1 0 .2-.1.4Z"/></svg>
+    </a>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pregled fotografije" hidden>
+    <button class="lightbox-close" type="button" aria-label="Zatvori">×</button>
+    <button class="lightbox-nav prev" type="button" aria-label="Prethodna slika">‹</button>
+    <img id="lightbox-img" alt="">
+    <button class="lightbox-nav next" type="button" aria-label="Sledeća slika">›</button>
+    <p class="lightbox-cap" id="lightbox-cap"></p>
+  </div>
+
+  <script>
+    (function () {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* Mobile menu */
+      const toggle = document.querySelector(".menu-toggle");
+      const menu = document.getElementById("mobilni-meni");
+      function closeMenu() {
+        toggle.setAttribute("aria-expanded", "false");
+        menu.classList.remove("is-open");
+        menu.hidden = true;
+        toggle.setAttribute("aria-label", "Otvori meni");
+      }
+      function openMenu() {
+        toggle.setAttribute("aria-expanded", "true");
+        menu.hidden = false;
+        menu.classList.add("is-open");
+        toggle.setAttribute("aria-label", "Zatvori meni");
+      }
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        open ? closeMenu() : openMenu();
+      });
+      menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+      /* Reveal on scroll */
+      const els = document.querySelectorAll(".reveal");
+      if (reduce || !("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("is-in"));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-in");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+        els.forEach((el, i) => {
+          el.style.transitionDelay = (i % 4) * 80 + "ms";
+          io.observe(el);
+        });
+      }
+
+      /* Before / after */
+      const ba = document.getElementById("ba");
+      const range = ba.querySelector(".ba-range");
+      function setPos(v) {
+        const n = Math.max(0, Math.min(100, Number(v)));
+        ba.style.setProperty("--pos", n + "%");
+        range.value = n;
+      }
+      range.addEventListener("input", () => setPos(range.value));
+      let dragging = false;
+      function posFromEvent(ev) {
+        const rect = ba.getBoundingClientRect();
+        const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        setPos((x / rect.width) * 100);
+      }
+      ba.addEventListener("pointerdown", (ev) => {
+        if (ev.target === range) return;
+        dragging = true;
+        ba.setPointerCapture(ev.pointerId);
+        posFromEvent(ev);
+      });
+      ba.addEventListener("pointermove", (ev) => { if (dragging) posFromEvent(ev); });
+      ba.addEventListener("pointerup", () => { dragging = false; });
+      ba.addEventListener("pointercancel", () => { dragging = false; });
+
+      /* Calculator */
+      const BASE = {
+        stolica: [7000, 13000],
+        tabure: [8000, 16000],
+        fotelja: [16000, 30000],
+        dvosed: [26000, 45000],
+        trosed: [36000, 62000],
+        ugaona: [52000, 90000],
+        uzglavlje: [20000, 40000]
+      };
+      const FABRIC = { standard: 1, premium: 1.28, koza: 1.5 };
+      const JOB = { pretapaciranje: 1, restauracija: 1.12, po_meri: 1.32 };
+      const formCalc = document.getElementById("kalkulator");
+      const out = document.getElementById("calc-iznos");
+      function rsd(n) {
+        return Math.round(n).toLocaleString("sr-RS") + " RSD";
+      }
+      function calc() {
+        const komad = document.getElementById("komad").value;
+        const posao = document.getElementById("posao").value;
+        const tkanina = document.getElementById("tkanina").value;
+        let qty = parseInt(document.getElementById("kolicina").value, 10);
+        if (!Number.isFinite(qty) || qty < 1) qty = 1;
+        if (qty > 12) qty = 12;
+        const [min, max] = BASE[komad];
+        const m = FABRIC[tkanina] * JOB[posao] * qty;
+        out.textContent = rsd(min * m).replace(" RSD", "") + " – " + rsd(max * m);
+      }
+      formCalc.addEventListener("input", calc);
+      formCalc.addEventListener("change", calc);
+      formCalc.addEventListener("submit", (e) => { e.preventDefault(); calc(); });
+      calc();
+
+      /* Hours in Europe/Belgrade */
+      function belgradeNow() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Europe/Belgrade",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }).formatToParts(new Date());
+        const get = (t) => parts.find((p) => p.type === t).value;
+        const map = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0 };
+        return { day: map[get("weekday")], minutes: parseInt(get("hour"), 10) * 60 + parseInt(get("minute"), 10) };
+      }
+      function hoursFor(day) {
+        if (day >= 1 && day <= 5) return [8 * 60, 16 * 60 + 30];
+        if (day === 6) return [9 * 60, 14 * 60];
+        return null;
+      }
+      function fmt(mins) {
+        const h = Math.floor(mins / 60);
+        const m = String(mins % 60).padStart(2, "0");
+        return h + ":" + m;
+      }
+      const dayNames = { 0: "nedelju", 1: "ponedeljak", 2: "utorak", 3: "sredu", 4: "četvrtak", 5: "petak", 6: "subotu" };
+      const now = belgradeNow();
+      const todayH = hoursFor(now.day);
+      const status = document.getElementById("status-rada");
+      const statusText = document.getElementById("status-tekst");
+      const openNow = todayH && now.minutes >= todayH[0] && now.minutes < todayH[1];
+      document.querySelectorAll(".hours tr[data-day]").forEach((tr) => {
+        if (Number(tr.getAttribute("data-day")) === now.day) tr.classList.add("is-today");
+      });
+      if (openNow) {
+        status.classList.add("is-open");
+        status.classList.remove("is-closed");
+        statusText.textContent = "Otvoreno sada · do " + fmt(todayH[1]);
+      } else {
+        status.classList.add("is-closed");
+        status.classList.remove("is-open");
+        let nextDay = now.day;
+        let nextH = null;
+        if (todayH && now.minutes < todayH[0]) {
+          nextH = todayH;
+        } else {
+          for (let i = 1; i <= 7; i++) {
+            nextDay = (now.day + i) % 7;
+            nextH = hoursFor(nextDay);
+            if (nextH) break;
+          }
+        }
+        const when = (nextDay === now.day) ? "danas u " + fmt(nextH[0]) : "u " + dayNames[nextDay] + " u " + fmt(nextH[0]);
+        statusText.textContent = "Zatvoreno · otvaramo " + when;
+      }
+
+      /* Booking form (demo only) */
+      const forma = document.getElementById("forma");
+      const ok = document.getElementById("form-ok");
+      forma.addEventListener("submit", (e) => {
+        e.preventDefault();
+        ok.classList.add("is-shown");
+        forma.querySelector("button[type=submit]").disabled = true;
+      });
+
+      /* Gallery lightbox */
+      const items = [...document.querySelectorAll(".gal-item")];
+      const box = document.getElementById("lightbox");
+      const boxImg = document.getElementById("lightbox-img");
+      const boxCap = document.getElementById("lightbox-cap");
+      let idx = 0;
+      let lastFocus = null;
+      function show(i) {
+        idx = (i + items.length) % items.length;
+        const img = items[idx].querySelector("img");
+        const cap = items[idx].querySelector("figcaption");
+        boxImg.src = img.getAttribute("data-full") || img.src;
+        boxImg.alt = img.alt;
+        boxCap.textContent = cap ? cap.textContent : "";
+      }
+      function openBox(i) {
+        lastFocus = document.activeElement;
+        show(i);
+        box.hidden = false;
+        box.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        box.querySelector(".lightbox-close").focus();
+      }
+      function closeBox() {
+        box.classList.remove("is-open");
+        box.hidden = true;
+        document.body.style.overflow = "";
+        if (lastFocus) lastFocus.focus();
+      }
+      items.forEach((fig, i) => {
+        fig.addEventListener("click", () => openBox(i));
+        fig.tabIndex = 0;
+        fig.setAttribute("role", "button");
+        fig.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openBox(i); }
+        });
+      });
+      box.querySelector(".lightbox-close").addEventListener("click", closeBox);
+      box.querySelector(".prev").addEventListener("click", () => show(idx - 1));
+      box.querySelector(".next").addEventListener("click", () => show(idx + 1));
+      box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
+      document.addEventListener("keydown", (e) => {
+        if (!box.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeBox();
+        if (e.key === "ArrowLeft") show(idx - 1);
+        if (e.key === "ArrowRight") show(idx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
